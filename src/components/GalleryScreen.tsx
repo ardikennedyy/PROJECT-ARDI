@@ -184,8 +184,30 @@ export function GalleryScreen({
         </button>
       </div>
 
-      {/* Interactive Drag-Navigation Category Filter Bar */}
-      <div className="mb-8 flex flex-col gap-3 border-y border-[#e2bebc]/35 py-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.07]">
+      {/* Interactive Category Filter Bar */}
+      <div className="mb-8 flex flex-col gap-3 border-y border-[#e2bebc]/35 py-3.5 md:flex-row md:items-center md:justify-between dark:border-white/[0.07]">
+        {/* Mobile & Small Tablet: Clean Wrapped Pill Chips (All Categories 100% Visible!) */}
+        <div className="flex flex-wrap items-center gap-1.5 md:hidden">
+          {categories.map((cat) => {
+            const active = selectedCategory === cat
+            return (
+              <button
+                key={`mob-${cat}`}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all active:scale-95 ${
+                  active
+                    ? 'bg-[#1e1b19] text-[#fff8f5] shadow-sm dark:bg-gradient-to-r dark:from-[#b52330] dark:to-[#ff5a5f]'
+                    : 'border border-[#e2bebc]/55 bg-white/85 text-[#5a403f] dark:border-white/10 dark:bg-[#221d1b] dark:text-[#cfc0bc]'
+                }`}
+              >
+                {t.gallery.categories[cat]}
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Desktop: Single-Row Liquid Sliding + Drag Navigation Capsule */}
         <div
           ref={filterBarRef}
           onPointerDown={handleBarPointerDown}
@@ -193,7 +215,7 @@ export function GalleryScreen({
           onPointerUp={finishDrag}
           onPointerCancel={finishDrag}
           title={lang === 'id' ? 'Klik atau geser (drag) untuk pilih kategori' : 'Click or drag to switch category'}
-          className={`no-scrollbar relative inline-flex max-w-full select-none items-center gap-1 overflow-x-auto rounded-full border border-[#e2bebc]/45 bg-[#f7efeb]/90 p-1 shadow-inner touch-none dark:border-white/[0.07] dark:bg-[#191514]/90 ${
+          className={`no-scrollbar relative hidden max-w-full select-none items-center gap-1 overflow-x-auto rounded-full border border-[#e2bebc]/45 bg-[#f7efeb]/90 p-1 shadow-inner touch-none md:inline-flex dark:border-white/[0.07] dark:bg-[#191514]/90 ${
             isDragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
         >
