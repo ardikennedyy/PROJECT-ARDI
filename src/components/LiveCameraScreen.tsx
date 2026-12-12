@@ -59,6 +59,8 @@ export function LiveCameraScreen({
   const fileInputRef = React.useRef<HTMLInputElement | null>(null)
   const streamRef = React.useRef<MediaStream | null>(null)
   const autoRunningRef = React.useRef(false)
+  const mountedRef = React.useRef(true)
+  const countdownIntervalRef = React.useRef<number | null>(null)
   const uploadTargetSlotRef = React.useRef<number | null>(null)
 
   const [cameraReady, setCameraReady] = React.useState(false)
@@ -102,9 +104,15 @@ export function LiveCameraScreen({
   }, [])
 
   React.useEffect(() => {
+    mountedRef.current = true
     startCamera()
     return () => {
+      mountedRef.current = false
       autoRunningRef.current = false
+      if (countdownIntervalRef.current !== null) {
+        window.clearInterval(countdownIntervalRef.current)
+        countdownIntervalRef.current = null
+      }
       streamRef.current?.getTracks().forEach((tr) => tr.stop())
     }
   }, [startCamera])
@@ -149,16 +157,21 @@ export function LiveCameraScreen({
     [cameraReady, mirror, onCapturePhoto],
   )
 
-  const runSingleCountdown = (targetIdx: number): Promise<boolean> => {
+  const runSingleCountdown = (targetIdx: number, isAutoMode = false): Promise<boolean> => {
     return new Promise((resolve) => {
       let remaining = config.timerSeconds
       setCountdown(remaining)
       playCountdownBeep(false)
 
+      if (countdownIntervalRef.current !== null) {
+        window.clearInterval(countdownIntervalRef.current)
+      }
+
       const interval = window.setInterval(() => {
-        if (!autoRunningRef.current && isAutoCapturing) {
+        if (!mountedRef.current || (isAutoMode && !autoRunningRef.current)) {
           window.clearInterval(interval)
-          setCountdown(null)
+          countdownIntervalRef.current = null
+          if (mountedRef.current) setCountdown(null)
           resolve(false)
           return
         }
@@ -168,22 +181,29 @@ export function LiveCameraScreen({
           playCountdownBeep(remaining === 1)
         } else {
           window.clearInterval(interval)
+          countdownIntervalRef.current = null
           setCountdown(null)
           snapFrame(targetIdx)
           resolve(true)
         }
       }, 1000)
+
+      countdownIntervalRef.current = interval
     })
   }
 
   const handleStartCapture = async () => {
     if (allCaptured || countdown !== null || isAutoCapturing) return
-    await runSingleCountdown(nextSlotIndex)
+    await runSingleCountdown(nextSlotIndex, false)
   }
 
   const handleToggleAutoCapture = async () => {
     if (isAutoCapturing) {
       autoRunningRef.current = false
+      if (countdownIntervalRef.current !== null) {
+        window.clearInterval(countdownIntervalRef.current)
+        countdownIntervalRef.current = null
+      }
       setIsAutoCapturing(false)
       setStatusBanner(null)
       setCountdown(null)
@@ -199,11 +219,11 @@ export function LiveCameraScreen({
       .filter((idx) => idx !== -1)
 
     for (let i = 0; i < emptyIndices.length; i++) {
-      if (!autoRunningRef.current) break
+      if (!autoRunningRef.current || !mountedRef.current) break
       const slotIdx = emptyIndices[i]
       setStatusBanner(null)
-      const ok = await runSingleCountdown(slotIdx)
-      if (!ok || !autoRunningRef.current) break
+      const ok = await runSingleCountdown(slotIdx, true)
+      if (!ok || !autoRunningRef.current || !mountedRef.current) break
       if (i < emptyIndices.length - 1) {
         setStatusBanner(lang === 'id' ? 'Ganti Pose Berikutnya! ✨' : 'Switch Pose! ✨')
         await new Promise((r) => setTimeout(r, 1500))
@@ -211,8 +231,10 @@ export function LiveCameraScreen({
     }
 
     autoRunningRef.current = false
-    setIsAutoCapturing(false)
-    setStatusBanner(null)
+    if (mountedRef.current) {
+      setIsAutoCapturing(false)
+      setStatusBanner(null)
+    }
   }
 
   const handleRetake = () => {

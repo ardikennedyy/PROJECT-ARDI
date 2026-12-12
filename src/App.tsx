@@ -168,6 +168,15 @@ export default function App() {
       next[idxB] = temp
       return next
     })
+    setCustomization((prev) => {
+      const tr = { ...(prev.photoTransforms ?? {}) }
+      const tempTr = tr[idxA]
+      if (tr[idxB]) tr[idxA] = tr[idxB]
+      else delete tr[idxA]
+      if (tempTr) tr[idxB] = tempTr
+      else delete tr[idxB]
+      return { ...prev, photoTransforms: tr }
+    })
   }
 
   const handleProceedToEditor = () => {

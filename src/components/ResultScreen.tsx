@@ -65,11 +65,12 @@ export function ResultScreen({
   const [savedToAlbum, setSavedToAlbum] = React.useState(false)
   const savedOnceRef = React.useRef(false)
 
-  const sessionCode = React.useMemo(
-    () => Math.random().toString(36).slice(2, 7),
-    [],
-  )
-  const shareLink = `kilat.studio/s/${sessionCode}`
+  const shareLink = React.useMemo(() => {
+    if (typeof window !== 'undefined' && window.location.origin) {
+      return window.location.origin.replace(/^https?:\/\//, '')
+    }
+    return 'kilatstudio.netlify.app'
+  }, [])
 
   const validPhotos = React.useMemo(
     () => photos.filter((p): p is string => Boolean(p)),
@@ -181,7 +182,9 @@ export function ResultScreen({
   }
 
   const handleCopyLink = () => {
-    navigator.clipboard?.writeText(`https://${shareLink}`).catch(() => {})
+    const fullUrl =
+      typeof window !== 'undefined' ? window.location.origin : `https://${shareLink}`
+    navigator.clipboard?.writeText(fullUrl).catch(() => {})
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
