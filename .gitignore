@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Build output (Netlify builds this automatically from source)
+dist/
+
+# Logs & local files
+*.log
+.DS_Store
+.env
+.env.local
+tsconfig.app.tsbuildinfo

@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hand: "Caveat", cursive;
+
+  --color-studio-bg: #fff8f5;
+  --color-studio-card: #ffffff;
+  --color-studio-surface: #faf2ee;
+  --color-studio-surface-2: #f4ece8;
+  --color-studio-surface-3: #eee7e3;
+  --color-studio-ink: #1e1b19;
+  --color-studio-muted: #5a403f;
+  --color-studio-outline: #e2bebc;
+  --color-studio-primary: #b52330;
+  --color-studio-coral: #ff5a5f;
+  --color-studio-amber: #fea619;
+  --color-studio-mint: #00a879;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #fdf7f4;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(255, 198, 200, 0.28), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 8%, rgba(254, 210, 150, 0.2), transparent 55%);
+    background-attachment: fixed;
+    color: #1e1b19;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    background-color: #12100f;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 15% -5%, rgba(181, 35, 48, 0.16), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 88% 10%, rgba(254, 166, 25, 0.08), transparent 55%);
+    color: #f7efeb;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Sleek custom scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 112, 111, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(181, 35, 48, 0.45);
+}
+
+/* Smooth custom range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(226, 190, 188, 0.55);
+  outline: none;
+}
+.dark input[type="range"] {
+  background: rgba(255, 255, 255, 0.14);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ff5a5f;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(181, 35, 48, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Elevated soft studio surface card */
+.studio-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 190, 188, 0.42);
+  box-shadow: 0 10px 32px -14px rgba(72, 36, 34, 0.09), 0 2px 8px -2px rgba(72, 36, 34, 0.04);
+  will-change: transform, box-shadow;
+  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.42s ease;
+}
+.dark .studio-card {
+  background: rgba(29, 25, 23, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.5), 0 2px 10px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* Tactile primary gradient button */
+.btn-studio-primary {
+  background: linear-gradient(135deg, #ff6368 0%, #e5434c 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(229, 67, 76, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    filter 0.2s ease;
+}
+.btn-studio-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+  box-shadow: 0 12px 26px -6px rgba(229, 67, 76, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+.btn-studio-primary:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Tactile physical photo paper shadow */
+.photo-print-shadow {
+  box-shadow: 0 18px 42px -12px rgba(30, 27, 25, 0.22), 0 6px 16px -4px rgba(30, 27, 25, 0.1);
+}
+
+.dark .photo-print-shadow {
+  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.65), 0 6px 18px -4px rgba(0, 0, 0, 0.4);
+}
+
+/* Smooth page & modal entrance animations */
+@keyframes page-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modal-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modal-enter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Frame patterns */
+.pattern-gingham {
+  background-color: #ffdce0;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.55) 50%, transparent 50%);
+  background-size: 24px 24px;
+}
+
+.pattern-holographic {
+  background: linear-gradient(135deg, #ffd6e8 0%, #fff0c2 28%, #c7f9e5 56%, #d5e5ff 80%, #f3d4ff 100%);
+}
+
+.pattern-marble {
+  background-color: #f6f3f0;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(196, 178, 168, 0.25) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(180, 165, 158, 0.22) 0%, transparent 55%),
+    linear-gradient(125deg, transparent 42%, rgba(155, 140, 132, 0.16) 44%, transparent 46%),
+    linear-gradient(55deg, transparent 62%, rgba(170, 155, 148, 0.14) 64%, transparent 66%);
+}
+
+.pattern-denim {
+  background-color: #2c4260;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+}
+
+.pattern-cyber-grid {
+  background-color: #0b1016;
+  background-image:
+    linear-gradient(rgba(0, 245, 212, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Camera flash animation */
+@keyframes shutter-flash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+.animate-shutter-flash {
+  animation: shutter-flash 0.35s ease-out forwards;
+}
+
+/* Countdown pulse */
+@keyframes countdown-pop {
+  0% { transform: scale(0.75); opacity: 0.4; }
+  45% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-countdown-pop {
+  animation: countdown-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Vinyl spin & animated equalizer bars */
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-vinyl-spin {
+  animation: vinyl-spin 5.5s linear infinite;
+}
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-eq-1 {
+  animation: eq-bounce 0.65s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eq-bounce 0.5s ease-in-out 0.18s infinite;
+}
+.animate-eq-3 {
+  animation: eq-bounce 0.72s ease-in-out 0.32s infinite;
+}
+
+/* Print layout for 4R Physical Print */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #kilat-print-area,
+  #kilat-print-area * {
+    visibility: visible !important;
+  }
+  #kilat-print-area {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    background: #ffffff !important;
+    padding: 12mm !important;
+  }
+}
