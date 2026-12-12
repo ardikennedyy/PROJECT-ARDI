@@ -156,7 +156,7 @@ export function CreatorProfileModal({ open, lang, onClose }: CreatorProfileModal
 
               <div className="flex w-full items-center gap-2 sm:w-auto">
                 <a
-                  href="https://github.com/ardikennedyy/PROJECT-ARDI"
+                  href="https://github.com/ardikennedyy"
                   target="_blank"
                   rel="noreferrer"
                   className="btn-studio-primary inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 font-display text-xs font-bold sm:flex-initial"
