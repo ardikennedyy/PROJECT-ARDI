@@ -24,6 +24,7 @@ interface HeaderProps {
   onToggleDark: () => void
   albumCount: number
   onOpenAlbum: () => void
+  onOpenCreator: () => void
 }
 
 type NavTabId = 'home' | 'gallery' | 'camera' | 'editor' | 'result'
@@ -187,6 +188,7 @@ export function Header({
   onToggleDark,
   albumCount,
   onOpenAlbum,
+  onOpenCreator,
 }: HeaderProps) {
   const t = COPY[lang]
 
@@ -334,6 +336,21 @@ export function Header({
 
             {/* Right Cohesive Utility Cluster */}
             <div className="flex items-center gap-1.5">
+              <button
+                onClick={onOpenCreator}
+                title={lang === 'id' ? 'Profil Pembuat' : 'Creator Profile'}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e2bebc]/55 bg-[#faf2ee]/90 pl-1 pr-2.5 text-xs font-bold text-[#1e1b19] transition-all hover:-translate-y-0.5 hover:border-[#ff5a5f]/70 hover:bg-white hover:shadow-sm sm:pr-3.5 dark:border-white/10 dark:bg-[#241f1d] dark:text-[#f7efeb] dark:hover:border-[#ff5a5f]"
+              >
+                <img
+                  src="/creator-ardi.jpg"
+                  alt="Ardi"
+                  className="h-7 w-7 rounded-full border border-[#ff5a5f]/40 object-cover object-[50%_46%]"
+                />
+                <span className="hidden md:inline">
+                  {lang === 'id' ? 'Pembuat' : 'Creator'}
+                </span>
+              </button>
+
               <button
                 onClick={onOpenAlbum}
                 className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e2bebc]/55 bg-[#faf2ee]/90 px-3 text-xs font-bold text-[#1e1b19] transition-all hover:-translate-y-0.5 hover:border-[#ff5a5f]/70 hover:bg-white hover:shadow-sm sm:px-3.5 dark:border-white/10 dark:bg-[#241f1d] dark:text-[#f7efeb] dark:hover:border-[#ff5a5f]"

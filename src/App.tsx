@@ -27,6 +27,7 @@ import { EditorScreen } from './components/EditorScreen'
 import { ResultScreen } from './components/ResultScreen'
 import { CustomFrameModal } from './components/CustomFrameModal'
 import { AlbumModal } from './components/AlbumModal'
+import { CreatorProfileModal } from './components/CreatorProfileModal'
 import { StudioMusicPill } from './components/StudioMusicPill'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
@@ -67,9 +68,10 @@ export default function App() {
   const [albumItems, setAlbumItems] = React.useState<SavedAlbumItem[]>(() => loadSavedAlbum())
   const [showCustomBuilder, setShowCustomBuilder] = React.useState(false)
   const [showAlbum, setShowAlbum] = React.useState(false)
+  const [showCreator, setShowCreator] = React.useState(false)
 
   // Silky inertial smooth scroll (auto-pauses when modals are open)
-  useSmoothScroll(!showCustomBuilder && !showAlbum)
+  useSmoothScroll(!showCustomBuilder && !showAlbum && !showCreator)
 
   const [selectedTemplate, setSelectedTemplate] = React.useState<PhotoboothTemplate>(
     PHOTOBOOTH_TEMPLATES[0],
@@ -246,6 +248,7 @@ export default function App() {
         onToggleDark={() => setDarkMode((d) => !d)}
         albumCount={albumItems.length}
         onOpenAlbum={() => setShowAlbum(true)}
+        onOpenCreator={() => setShowCreator(true)}
       />
 
       <div key={step} className="animate-page-enter">
@@ -364,6 +367,12 @@ export default function App() {
         items={albumItems}
         onClose={() => setShowAlbum(false)}
         onDelete={handleDeleteAlbumItem}
+      />
+
+      <CreatorProfileModal
+        open={showCreator}
+        lang={lang}
+        onClose={() => setShowCreator(false)}
       />
     </div>
   )
